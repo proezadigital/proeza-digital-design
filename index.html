@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proeza Digital — Design System</title>
+  <link rel="stylesheet" href="tokens/variables.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Source+Sans+3:wght@300;400;600;700;900&family=Special+Elite&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+    body {
+      margin: 0;
+      font-family: var(--font-primary);
+      color: var(--color-text);
+      background: var(--color-bg-soft);
+      line-height: var(--lh-normal);
+    }
+    a { color: var(--color-green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topnav {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; flex-wrap: wrap; gap: 0.5rem 1rem;
+      align-items: center; justify-content: space-between;
+      padding: 0.85rem 1.25rem;
+      background: rgba(245, 247, 249, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .topnav__brand {
+      display: flex; align-items: center; gap: 0.65rem;
+      font-family: var(--font-display); font-weight: 700; color: var(--color-charcoal);
+      text-decoration: none;
+    }
+    .topnav__mark {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--color-green);
+      display: grid; place-items: center;
+      color: #fff; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em;
+    }
+    .topnav__links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .topnav__links a {
+      padding: 0.35rem 0.75rem; border-radius: var(--radius-pill);
+      background: #fff; border: 1px solid var(--color-border);
+      color: var(--color-charcoal); font-size: var(--fs-xs); font-weight: 600;
+      text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .topnav__links a:hover { border-color: var(--color-green); color: var(--color-green); }
+
+    .shell { max-width: var(--page-max); margin: 0 auto; padding: 2rem 1rem 4rem; }
+
+    .hero {
+      position: relative; overflow: hidden;
+      background: var(--gradient-cover); color: #fff;
+      border-radius: var(--radius-md); padding: clamp(2rem, 5vw, 3.5rem);
+      box-shadow: var(--shadow-soft); margin-bottom: 2rem;
+    }
+    .hero::after {
+      content: "PD"; position: absolute; right: 6%; top: 50%;
+      transform: translateY(-50%); font-family: var(--font-display);
+      font-size: clamp(6rem, 18vw, 12rem); font-weight: 700;
+      opacity: 0.12; letter-spacing: -0.04em; pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center;
+      min-height: var(--pill-height); padding: 0.35rem 1.1rem;
+      border-radius: var(--radius-pill); background: rgba(255,255,255,0.18);
+      font-family: var(--font-display); font-size: var(--fs-xs); font-weight: 700;
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 1rem 0 0.75rem; font-family: var(--font-display);
+      font-size: var(--fs-hero); font-weight: 700; letter-spacing: var(--tracking-title);
+      text-transform: uppercase; line-height: var(--lh-tight); max-width: 16ch;
+    }
+    .hero p { margin: 0; max-width: 36rem; color: rgba(255,255,255,0.92); font-size: var(--fs-md); }
+    .hero__links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; position: relative; z-index: 1; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.85rem 1.5rem; border-radius: var(--radius-sm); border: none;
+      background: #fff; color: var(--color-green); font-weight: 700; font-size: var(--fs-sm);
+      letter-spacing: 0.04em; text-decoration: none; cursor: pointer;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn--ghost {
+      background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.55);
+    }
+
+    .section {
+      background: #fff; border-radius: var(--radius-md);
+      box-shadow: var(--shadow-soft); padding: clamp(1.5rem, 3vw, 2.25rem);
+      margin-bottom: 1.5rem; position: relative; overflow: hidden;
+    }
+    .section::before {
+      content: ""; position: absolute; top: 1.25rem; left: 0;
+      width: var(--pill-width); height: var(--pill-height);
+      background: var(--color-green); border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+    }
+    .section > * { position: relative; }
+    .section h2 {
+      margin: 0 0 0.35rem; padding-top: 0.35rem; padding-left: calc(var(--pill-width) + 0.75rem);
+      font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 700;
+      letter-spacing: var(--tracking-title); text-transform: uppercase; line-height: var(--lh-tight);
+    }
+    .section .lede {
+      margin: 0 0 1.5rem; padding-left: calc(var(--pill-width) + 0.75rem);
+      color: var(--color-text-muted); max-width: 40rem;
+    }
+
+    .swatch-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem;
+    }
+    .swatch {
+      border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden;
+    }
+    .swatch__chip { height: 88px; }
+    .swatch__meta { padding: 0.75rem; font-size: var(--fs-xs); line-height: 1.4; }
+    .swatch__meta strong { display: block; font-size: var(--fs-sm); margin-bottom: 0.15rem; }
+
+    .type-sample { display: grid; gap: 1rem; }
+    .type-row {
+      display: grid; grid-template-columns: 140px 1fr; gap: 1rem; align-items: baseline;
+      padding-bottom: 1rem; border-bottom: 1px solid var(--color-border);
+    }
+    .type-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .type-row dt {
+      font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--color-text-muted);
+    }
+    .sample-primary { font-family: var(--font-primary); font-size: 1.35rem; font-weight: 700; }
+    .sample-display {
+      font-family: var(--font-display); font-size: 1.5rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .sample-support { font-family: var(--font-support); font-size: 1.35rem; color: var(--color-green); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    @media (max-width: 800px) {
+      .grid-2, .type-row { grid-template-columns: 1fr; }
+      .section h2, .section .lede { padding-left: 0; margin-top: 2rem; }
+    }
+
+    .info-box {
+      border-left: 4px solid var(--color-green); background: var(--color-bg-soft);
+      padding: 1.25rem; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+    .info-box--accent { border-left-color: var(--color-orange); }
+    .info-box--dark {
+      background: var(--color-charcoal); color: #fff; border-left-color: var(--color-lime);
+    }
+    .info-box h3 {
+      margin: 0 0 0.5rem; font-size: var(--fs-sm); letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .info-box p { margin: 0; }
+
+    table.table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+    .table th, .table td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--color-border); }
+    .table thead th {
+      background: var(--color-green); color: #fff; font-size: var(--fs-xs);
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .table tbody tr:nth-child(even) { background: var(--color-bg-soft); }
+
+    .tag-list { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; list-style: none; }
+    .tag-list li {
+      padding: 0.35rem 0.75rem; border-radius: var(--radius-pill); background: var(--color-mist);
+      font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+
+    .frame-demo {
+      position: relative; min-height: 220px; background: #fff;
+      border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden;
+    }
+    .frame-demo__pill {
+      position: absolute; top: 1rem; left: 0; width: 5.5rem; height: 1.75rem;
+      background: var(--color-green); border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+    }
+    .frame-demo__mark {
+      position: absolute; right: -2%; top: 40%; width: 45%; opacity: 0.08;
+      font-family: var(--font-display); font-size: 5rem; font-weight: 700; color: var(--color-green);
+      text-align: right; pointer-events: none;
+    }
+    .frame-demo__body { padding: 3rem 1.5rem 3.5rem; }
+    .frame-demo__footer {
+      position: absolute; left: 0; right: 0; bottom: 0; display: flex; height: 2.5rem;
+    }
+    .frame-demo__footer .seg-p { flex: 1.1; background: repeating-linear-gradient(45deg, #e8eef3, #e8eef3 6px, #fff 6px, #fff 12px); border-top: 1px solid var(--color-border); }
+    .frame-demo__footer .seg-d { flex: 1; background: var(--color-charcoal); color: #fff; font-size: 0.65rem; display: flex; align-items: center; padding: 0 0.75rem; }
+    .frame-demo__footer .seg-g { flex: 1.2; background: var(--color-green); color: #fff; font-size: 0.65rem; display: flex; align-items: center; padding: 0 0.75rem; }
+
+    .file-list { margin: 0; padding-left: 1.1rem; color: var(--color-text-muted); font-size: var(--fs-sm); }
+    .file-list code {
+      background: var(--color-mist); padding: 0.1rem 0.35rem; border-radius: 4px;
+      font-size: 0.85em; color: var(--color-charcoal);
+    }
+
+    .footer-bar {
+      margin-top: 2rem; padding: 1.25rem 0; border-top: 1px solid var(--color-border);
+      font-size: var(--fs-sm); color: var(--color-text-muted);
+      display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topnav">
+    <a class="topnav__brand" href="#topo">
+      <span class="topnav__mark">PD</span>
+      <span>Proeza Digital · Design</span>
+    </a>
+    <div class="topnav__links">
+      <a href="#cores">Cores</a>
+      <a href="#tipo">Tipo</a>
+      <a href="#moldura">Moldura</a>
+      <a href="#regras">Regras</a>
+      <a href="#arquivos">Arquivos</a>
+      <a href="DESIGN.md">DESIGN.md</a>
+    </div>
+  </nav>
+
+  <div class="shell" id="topo">
+    <header class="hero">
+      <span class="eyebrow">Design System</span>
+      <h1>Proeza Digital</h1>
+      <p>
+        Hub consolidado da identidade visual: tokens, moldura institucional,
+        superfícies e regras extraídas do guia oficial e dos templates HTML.
+      </p>
+      <div class="hero__links">
+        <a class="btn" href="DESIGN.md">Abrir DESIGN.md</a>
+        <a class="btn btn--ghost" href="tokens/variables.css">Tokens CSS</a>
+      </div>
+    </header>
+
+    <section class="section" id="cores">
+      <h2>Paleta</h2>
+      <p class="lede">Principal obrigatória · apoio com parcimônia.</p>
+
+      <h3 style="margin:0 0 0.75rem;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;">Principal</h3>
+      <div class="swatch-grid" style="margin-bottom:1.5rem;">
+        <div class="swatch"><div class="swatch__chip" style="background:#249E6B;"></div><div class="swatch__meta"><strong>Verde</strong>Pantone 2417 C<br />#249E6B</div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#1D252D;"></div><div class="swatch__meta"><strong>Charcoal</strong>Pantone 433 C<br />#1D252D</div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#DBE2E9;"></div><div class="swatch__meta"><strong>Mist</strong>Pantone 649 C<br />#DBE2E9</div></div>
+      </div>
+
+      <h3 style="margin:0 0 0.75rem;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;">Apoio</h3>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch__chip" style="background:#FC4C02;"></div><div class="swatch__meta"><strong>Laranja</strong>#FC4C02</div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#79D97C;"></div><div class="swatch__meta"><strong>Verde claro</strong>#79D97C</div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#FFBF3F;"></div><div class="swatch__meta"><strong>Dourado</strong>#FFBF3F</div></div>
+      </div>
+    </section>
+
+    <section class="section" id="tipo">
+      <h2>Tipografia</h2>
+      <p class="lede">Primária para UI · display para slides · apoio expressivo.</p>
+      <dl class="type-sample">
+        <div class="type-row">
+          <dt>Primária</dt>
+          <dd>
+            <div class="sample-primary">Source Sans Pro / Source Sans 3</div>
+            <div style="color:var(--color-text-muted);font-size:0.9rem;">Corpo, interfaces, tabelas, botões</div>
+          </dd>
+        </div>
+        <div class="type-row">
+          <dt>Display</dt>
+          <dd>
+            <div class="sample-display">Poppins · Títulos</div>
+            <div style="color:var(--color-text-muted);font-size:0.9rem;">Slides, eyebrow, brand text</div>
+          </dd>
+        </div>
+        <div class="type-row">
+          <dt>Apoio</dt>
+          <dd>
+            <div class="sample-support">Special Elite</div>
+            <div style="color:var(--color-text-muted);font-size:0.9rem;">Peças autorais — não obrigatório</div>
+          </dd>
+        </div>
+      </dl>
+      <ul class="tag-list" style="margin-top:1.5rem;">
+        <li>Inovação</li><li>Tecnologia</li><li>Digital</li><li>Programação</li><li>Futuro</li>
+      </ul>
+    </section>
+
+    <section class="section" id="moldura">
+      <h2>Moldura</h2>
+      <p class="lede">Anatomia institucional: pill · watermark · rodapé.</p>
+      <div class="grid-2">
+        <div class="frame-demo" aria-label="Demonstração da moldura">
+          <div class="frame-demo__pill" aria-hidden="true"></div>
+          <div class="frame-demo__mark" aria-hidden="true">PD</div>
+          <div class="frame-demo__body">
+            <strong style="letter-spacing:0.08em;text-transform:uppercase;font-size:0.85rem;">Documento</strong>
+            <p style="margin:0.5rem 0 0;color:var(--color-text-muted);font-size:0.9rem;">
+              Conteúdo sobre fundo branco com monograma em baixa opacidade.
+            </p>
+          </div>
+          <div class="frame-demo__footer">
+            <div class="seg-p" aria-hidden="true"></div>
+            <div class="seg-d">Nome · Cargo</div>
+            <div class="seg-g">contato@proezadigital.com.br</div>
+          </div>
+        </div>
+        <div class="stack" style="display:grid;gap:1rem;">
+          <div class="info-box">
+            <h3>Obrigatório</h3>
+            <p>Pill verde, faixa inferior, monograma PD e marca d’água.</p>
+          </div>
+          <div class="info-box info-box--accent">
+            <h3>Apoio</h3>
+            <p>Laranja (#FC4C02) só para ênfases pontuais — nunca como base.</p>
+          </div>
+          <div class="info-box info-box--dark">
+            <h3>Fundos escuros</h3>
+            <p>Capas e seções: verde ou charcoal + tipografia branca + watermark.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="regras">
+      <h2>Ocorrência & regras</h2>
+      <p class="lede">Elementos com ocorrência &gt; 60% entram como obrigatórios.</p>
+      <table class="table">
+        <thead>
+          <tr><th>Elemento</th><th>Ocorrência</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Verde marca</td><td>10/10</td><td>Obrigatório</td></tr>
+          <tr><td>Monograma PD</td><td>10/10</td><td>Obrigatório</td></tr>
+          <tr><td>Source Sans Pro</td><td>10/10</td><td>Obrigatório</td></tr>
+          <tr><td>Charcoal em textos</td><td>9/10</td><td>Obrigatório</td></tr>
+          <tr><td>Faixa inferior</td><td>9/10</td><td>Obrigatório</td></tr>
+          <tr><td>Pill superior</td><td>8/10</td><td>Obrigatório</td></tr>
+          <tr><td>Marca d’água</td><td>7/10</td><td>Obrigatório</td></tr>
+          <tr><td>Special Elite</td><td>3/10</td><td>Apoio</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="arquivos">
+      <h2>Arquivos deste hub</h2>
+      <p class="lede">Documentação enxuta — assets pesados ficam nas pastas de origem.</p>
+      <div class="grid-2">
+        <ul class="file-list">
+          <li><code>DESIGN.md</code> — fonte da verdade</li>
+          <li><code>tokens/variables.css</code> — CSS tokens</li>
+          <li><code>tokens/tokens.json</code> — tokens JSON</li>
+          <li><code>docs/logo.md</code> — lockups e uso incorreto</li>
+          <li><code>docs/surfaces.md</code> — documento, slides, e-mail, social, site</li>
+          <li><code>docs/sources.md</code> — caminhos das origens</li>
+        </ul>
+        <div class="info-box">
+          <h3>Projetos relacionados</h3>
+          <p>
+            Templates HTML: <code>../proeza-digital-templates</code><br />
+            Pacote-fonte: <code>~/Downloads/Proeza Digital 2</code>
+          </p>
+          <p style="margin-top:1rem;">
+            <a class="btn" href="../proeza-digital-templates/index.html" style="background:var(--color-green);color:#fff;">Abrir templates</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-bar">
+      <span>Proeza Digital · Design System</span>
+      <span>Jorge Trabuco / um2 Marketing</span>
+      <a href="https://www.proezadigital.com.br" target="_blank" rel="noopener">proezadigital.com.br</a>
+    </footer>
+  </div>
+</body>
+</html>
