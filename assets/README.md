@@ -1,8 +1,15 @@
 # Assets
 
-Esta pasta fica reservada para cópias leves de referência (ex.: monograma SVG, swatches).
+## `logos/`
 
-Assets oficiais pesados (PNG de logo, texturas, AI, PSD, PDF do guia) permanecem em:
+Lockups PNG oficiais (copiados de `proeza-digital-templates`):
 
-- `~/Downloads/Proeza Digital 2`
-- `../proeza-digital-templates/assets/`
+- Horizontal / vertical / alternativa  
+- Cor, monocromático e inversas  
+- Avatares sociais A/B  
+
+Uso padrão em fundo claro: `logos/logo-horizontal-cor.png`
+
+## `icons/`
+
+Monograma PD (`monogram.png`, `monogram.svg`, `monogram-clean.svg`) — marca d’água e assinatura compacta.
